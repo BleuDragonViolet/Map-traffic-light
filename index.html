@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Map traffic light</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style></style>
+</head>
+
+<body>
+    <div class="navbar" id="navbar">
+        <div class="nav-shell">
+            <div class="nav-panel" id="navPanel">
+                <button class="nav-btn" onclick="ouvrirTheme()">🎨</button>
+                <button class="nav-btn" onclick="ouvrirParams()">⚙️</button>
+            </div>
+            <button class="bouton-fleche" onclick="toggleNav()">
+                <span class="fleche" id="fleche">▼</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlayTheme" onclick="fermerTheme()"></div>
+
+    <div class="popup" id="popupTheme">
+        <h2>🎨 Choisir un thème</h2>
+        <div class="theme-choix">
+            <div class="theme-carte active" id="carteDefault" onclick="choisirTheme('default')">☀️ Défaut</div>
+            <div class="theme-carte" id="carteSombre" onclick="choisirTheme('sombre')">🌙 Sombre</div>
+        </div>
+        <div class="popup-btns">
+            <button onclick="fermerTheme()">✕ Retour</button>
+            <button onclick="appliquerTheme()">✓ Appliquer</button>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlayParams" onclick="fermerParams()"></div>
+
+    <div class="popup" id="popupParams">
+        <h2>⚙️ Paramètres</h2>
+
+        <div class="param-section">
+            <div class="param-label">🔔 Bip (10s avant le vert)</div>
+            <div class="son-ligne">
+                <select id="selectBip"></select>
+                <button class="btn-test" onclick="testerSon('bip')" title="Tester">▶</button>
+            </div>
+        </div>
+
+        <div class="param-section">
+            <div class="param-label">🎵 Compte à rebours (3s avant)</div>
+            <div class="son-ligne">
+                <select id="select321"></select>
+                <button class="btn-test" onclick="testerSon('321')" title="Tester">▶</button>
+            </div>
+        </div>
+
+        <div class="popup-btns">
+            <button onclick="fermerParams()">✕ Retour</button>
+            <button onclick="appliquerParams()">✓ Appliquer</button>
+        </div>
+    </div>
+
+    <section>
+        <section>
+            <h1 class="t1">Map traffic light</h1>
+        </section>
+
+        <div class="Map">
+            <iframe id="mapiFrame" src="https://maps.google.com/maps?q=Paris&output=embed" width="100%" height="100%"
+                style="border:0;">
+            </iframe>
+        </div>
+
+        <div class="controls">
+            <input type="text" id="VilleEntrée" placeholder="Entrer une ville">
+            <button onclick="changeCity()">Afficher</button>
+            <button onclick="locateMe()">📍 Me localiser</button>
+        </div>
+    </section>
+
+    <script>
+        function locateMe() {
+            alert("🚧");
+        }
+    </script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

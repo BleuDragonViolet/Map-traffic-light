@@ -1,0 +1,472 @@
+/* =============================================
+   VARIABLES DE THÈME
+   C'est ici qu'on définit les "réglages" des couleurs.
+   Comme ça si on veut changer une couleur, on le fait
+   une seule fois ici et ça change partout sur le site.
+   ============================================= */
+
+/* Thème par défaut : le style beige clair */
+:root {
+    --bg: beige;
+    /* couleur de fond de la page */
+    --bg-nav: #f5edd8;
+    /* couleur de fond de la navbar */
+    --texte: #111;
+    /* couleur du texte (presque noir) */
+    --bordure: rgba(0, 0, 0, 0.5);
+    /* couleur des bordures (noir transparent) */
+    --btn-bg: #333;
+    /* fond des boutons principaux */
+    --btn-texte: white;
+    /* texte des boutons principaux */
+    --popup-bg: rgba(245, 237, 216, 0.92);
+    /* fond des popups (beige légèrement transparent) */
+    --popup-bordure: #111;
+    /* bordure des popups */
+}
+
+/* Thème sombre : quand on ajoute la classe "sombre" au body */
+body.sombre {
+    --bg: #1a1a1a;
+    /* fond très sombre */
+    --bg-nav: #2a2a2a;
+    /* navbar un peu plus claire que le fond */
+    --texte: #f0e8d0;
+    /* texte clair (beige clair) */
+    --bordure: rgba(255, 255, 255, 0.3);
+    /* bordures blanches transparentes */
+    --btn-bg: #f0e8d0;
+    /* fond boutons en clair */
+    --btn-texte: #111;
+    /* texte boutons en sombre */
+    --popup-bg: rgba(30, 30, 30, 0.95);
+    /* fond popup très sombre */
+    --popup-bordure: #f0e8d0;
+    /* bordure popup en clair */
+}
+
+
+/* =============================================
+   BASE
+   Les règles de base qui s'appliquent partout.
+   ============================================= */
+
+body {
+    background-color: var(--bg);
+    /* on utilise la variable de couleur */
+    color: var(--texte);
+    font-family: 'Poppins', sans-serif;
+    /* police principale du site */
+    text-align: center;
+    margin: 0;
+    /* supprimer les marges par défaut du navigateur */
+    /* transition douce quand on change de thème */
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+h1 {
+    font-weight: 700;
+}
+
+/* titres en gras */
+p {
+    font-weight: 300;
+}
+
+/* paragraphes en fin */
+
+
+/* =============================================
+   NAVBAR
+   La petite barre qui sort du coin en haut à gauche.
+   Tout est dans un seul bloc ".nav-shell" pour éviter
+   les rectangles dans des rectangles.
+   ============================================= */
+
+/* Le conteneur fixe collé en haut à gauche */
+.navbar {
+    position: fixed;
+    /* reste en place même quand on scrolle */
+    top: 0;
+    left: 16px;
+    z-index: 100;
+    /* passe par-dessus le reste de la page */
+    width: 52px;
+}
+
+/* La "coquille" visuelle : un seul bloc avec une seule bordure.
+   overflow:hidden est important : ça fait que les boutons cachés
+   ne débordent pas en dehors du bloc. */
+.nav-shell {
+    background: var(--bg-nav);
+    border: 1.5px solid var(--bordure);
+    border-radius: 0 0 14px 14px;
+    /* coins arrondis en bas seulement */
+    overflow: hidden;
+    /* coupe ce qui dépasse (les boutons cachés) */
+    display: flex;
+    flex-direction: column;
+    /* empile les éléments verticalement */
+}
+
+/* Zone des boutons (🎨 et ⚙️).
+   max-height:0 = invisible. max-height:120px = visible.
+   La transition fait l'animation de glissement. */
+.nav-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Quand on clique, JavaScript ajoute la classe "ouvert"
+   et les boutons apparaissent en glissant vers le bas */
+.nav-panel.ouvert {
+    max-height: 120px;
+}
+
+/* Style des boutons 🎨 et ⚙️ à l'intérieur */
+.nav-btn {
+    background: transparent;
+    /* pas de fond, on voit la couleur de nav-shell */
+    color: var(--texte);
+    border: none;
+    border-bottom: 1px solid var(--bordure);
+    /* séparateur entre les boutons */
+    padding: 12px 0;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    cursor: pointer;
+    /* curseur pointeur quand on survole */
+    text-align: center;
+    transition: opacity 0.2s;
+    width: 100%;
+}
+
+/* Le dernier bouton n'a pas de séparateur en bas */
+.nav-btn:last-child {
+    border-bottom: none;
+}
+
+.nav-btn:hover {
+    opacity: 0.5;
+    /* devient semi-transparent au survol */
+}
+
+/* La languette ▼ tout en bas du bloc.
+   Elle est dans le même nav-shell donc pas de double bordure. */
+.bouton-fleche {
+    background: transparent;
+    border: none;
+    border-top: 1.5px solid var(--bordure);
+    /* séparateur au-dessus de la languette */
+    height: 30px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    /* centre la flèche verticalement */
+    justify-content: center;
+    /* centre la flèche horizontalement */
+    transition: opacity 0.2s;
+    width: 100%;
+}
+
+.bouton-fleche:hover {
+    opacity: 0.5;
+}
+
+/* La flèche ▼ elle-même.
+   La transition sur transform permet l'animation de rotation. */
+.fleche {
+    font-size: 0.75rem;
+    display: inline-block;
+    /* animation de rotation quand on ajoute la classe "retournee" */
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    color: var(--texte);
+}
+
+/* Quand le menu est ouvert, JavaScript ajoute "retournee"
+   et la flèche tourne à 180° pour pointer vers le haut */
+.fleche.retournee {
+    transform: rotate(180deg);
+}
+
+
+/* =============================================
+   CONTENU PRINCIPAL
+   La page en elle-même (carte, champ de recherche, etc.)
+   ============================================= */
+
+/* Décalage pour que le contenu ne se cache pas sous la navbar */
+.contenu {
+    padding-top: 50px;
+}
+
+/* La carte Google Maps */
+.Map {
+    border: 3px solid var(--bordure);
+    border-radius: 10px;
+    height: 400px;
+    width: 60%;
+    margin: 20px auto;
+    /* centré horizontalement */
+    overflow: hidden;
+}
+
+/* La zone avec les boutons et le champ de texte */
+.controls {
+    margin-top: 10px;
+}
+
+/* Le champ de texte pour entrer une ville */
+.controls input {
+    padding: 10px;
+    width: 220px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    /* suit le thème */
+    color: var(--texte);
+}
+
+/* Les boutons "Afficher" et "📍 Me localiser" */
+.controls button {
+    padding: 10px 15px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--btn-bg);
+    color: var(--btn-texte);
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+}
+
+.controls button:hover {
+    opacity: 0.75;
+}
+
+
+/* =============================================
+   OVERLAY (le fond sombre derrière les popups)
+   Quand un popup s'ouvre, ce fond sombre bloque
+   le reste de la page pour attirer l'attention.
+   ============================================= */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    /* couvre toute la fenêtre */
+    background: rgba(0, 0, 0, 0.45);
+    /* noir semi-transparent */
+    z-index: 200;
+
+    /* caché par défaut */
+    opacity: 0;
+    pointer-events: none;
+    /* désactive les clics quand invisible */
+    transition: opacity 0.3s ease;
+}
+
+/* Quand JavaScript ajoute "visible", le fond apparaît */
+.overlay.visible {
+    opacity: 1;
+    pointer-events: all;
+    /* réactive les clics */
+}
+
+
+/* =============================================
+   POPUP (les fenêtres qui apparaissent)
+   Centrée sur l'écran, avec une petite animation
+   de zoom quand elle s'ouvre.
+   ============================================= */
+
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    /* trick pour centrer : on décale de -50% de sa propre taille */
+    transform: translate(-50%, -50%) scale(0.85);
+    z-index: 300;
+    /* par-dessus l'overlay */
+
+    background: var(--popup-bg);
+    border: 2px solid var(--popup-bordure);
+    border-radius: 16px;
+    padding: 30px;
+    width: 320px;
+    font-family: 'Poppins', sans-serif;
+    color: var(--texte);
+
+    /* motif de petits points en arrière-plan */
+    background-image: radial-gradient(circle, var(--popup-bordure) 1px, transparent 1px);
+    background-size: 20px 20px;
+
+    /* caché par défaut (invisible et réduit) */
+    opacity: 0;
+    pointer-events: none;
+    /* transition avec un léger rebond grâce au cubic-bezier */
+    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Pseudo-élément qui recouvre le fond à pois pour le rendre lisible.
+   Sans ça, le texte serait illisible sur les points. */
+.popup::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--popup-bg);
+    border-radius: 14px;
+    z-index: -1;
+    /* passe derrière le contenu du popup */
+}
+
+/* Quand JavaScript ajoute "visible", le popup apparaît avec l'animation */
+.popup.visible {
+    opacity: 1;
+    pointer-events: all;
+    transform: translate(-50%, -50%) scale(1);
+    /* revient à taille normale */
+}
+
+.popup h2 {
+    margin: 0 0 20px;
+    font-size: 1.2rem;
+}
+
+
+/* =============================================
+   CHOIX DE THÈME (les cartes ☀️ et 🌙)
+   ============================================= */
+
+/* Conteneur des deux cartes côte à côte */
+.theme-choix {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+/* Une carte de thème */
+.theme-carte {
+    border: 2px solid var(--popup-bordure);
+    border-radius: 10px;
+    padding: 15px 20px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background 0.2s, transform 0.2s;
+    user-select: none;
+    /* empêche la sélection du texte au clic */
+}
+
+.theme-carte:hover {
+    transform: scale(1.05);
+    /* légèrement agrandi au survol */
+}
+
+/* La carte sélectionnée a un fond coloré pour montrer le choix actif */
+.theme-carte.active {
+    background: var(--btn-bg);
+    color: var(--btn-texte);
+}
+
+
+/* =============================================
+   BOUTONS DU POPUP (Retour / Appliquer)
+   ============================================= */
+
+/* Conteneur des boutons côte à côte */
+.popup-btns {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+/* Style commun aux boutons */
+.popup-btns button {
+    padding: 9px 20px;
+    border-radius: 8px;
+    border: 2px solid var(--popup-bordure);
+    background: transparent;
+    color: var(--texte);
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.2s, color 0.2s;
+}
+
+/* Le dernier bouton (Appliquer) est mis en avant avec un fond plein */
+.popup-btns button:last-child {
+    background: var(--btn-bg);
+    color: var(--btn-texte);
+    border-color: var(--btn-bg);
+}
+
+.popup-btns button:hover {
+    opacity: 0.8;
+}
+
+/* =============================================
+   PARAMÈTRES — SÉLECTION DES SONS
+   ============================================= */
+
+.param-section {
+    margin-bottom: 18px;
+    text-align: left;
+}
+
+.param-label {
+    font-size: 0.82rem;
+    opacity: 0.7;
+    margin-bottom: 7px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.son-ligne {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.son-ligne select {
+    flex: 1;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 2px solid var(--popup-bordure);
+    background: transparent;
+    color: var(--texte);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.82rem;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23888'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 28px;
+}
+
+.son-ligne select:focus {
+    outline: none;
+    opacity: 0.85;
+}
+
+.btn-test {
+    padding: 8px 13px;
+    border-radius: 8px;
+    border: 2px solid var(--popup-bordure);
+    background: transparent;
+    color: var(--texte);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    flex-shrink: 0;
+}
+
+.btn-test:hover {
+    background: var(--btn-bg);
+    color: var(--btn-texte);
+}
